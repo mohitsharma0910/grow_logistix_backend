@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ParcelStatus {
+  PENDING
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  username  String?  @unique
+  mobile    String?  @unique
+  password  String
+  role      String   @default("user")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parcels   Parcel[] @relation("SenderParcels")
+
+  @@index([username])
+  @@index([mobile])
+}
+
+model Parcel {
+  id              String       @id @default(cuid())
+  trackingNumber  String       @unique
+
+  // Sender (registered user)
+  senderId        String
+  sender          User         @relation("SenderParcels", fields: [senderId], references: [id])
+
+  // Receiver (no account needed)
+  receiverName    String
+  receiverMobile  String
+  receiverAddress String
+
+  // Addresses
+  pickupAddress   String
+  deliveryAddress String
+
+  // Parcel details
+  weight          Float
+  length          Float?
+  width           Float?
+  height          Float?
+  description     String?
+
+  // Pricing breakdown
+  baseRate        Float
+  perKgCharge     Float
+  taxRate         Float
+  taxAmount       Float
+  promoCode       String?
+  promoDiscount   Float        @default(0)
+  totalAmount     Float
+
+  // Status
+  status          ParcelStatus @default(PENDING)
+
+  // Soft delete
+  isDeleted       Boolean      @default(false)
+  deletedAt       DateTime?
+
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  statusHistory   ParcelStatusHistory[]
+
+  @@index([trackingNumber])
+  @@index([senderId])
+  @@index([status])
+  @@index([isDeleted])
+}
+
+model ParcelStatusHistory {
+  id        String       @id @default(cuid())
+  parcelId  String
+  parcel    Parcel       @relation(fields: [parcelId], references: [id])
+  status    ParcelStatus
+  note      String?
+  changedBy String
+  createdAt DateTime     @default(now())
+
+  @@index([parcelId])
+}

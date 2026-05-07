@@ -1,0 +1,29 @@
+meta {
+  name: Update Parcel
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/parcels/PARCEL_ID_HERE
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "receiverName": "Rahul Kumar",
+    "receiverMobile": "9123456789",
+    "receiverAddress": "15 MG Road, Pune",
+    "description": "Updated description"
+  }
+}
+
+docs {
+  Replace PARCEL_ID_HERE with the actual id from Create Parcel response.
+  Only works when parcel status is PENDING.
+}

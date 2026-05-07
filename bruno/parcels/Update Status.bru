@@ -1,0 +1,30 @@
+meta {
+  name: Update Status
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/parcels/PARCEL_ID_HERE/status
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "status": "PICKED_UP",
+    "note": "Parcel picked up from sender location"
+  }
+}
+
+docs {
+  Replace PARCEL_ID_HERE with actual parcel id.
+
+  Status flow:
+  PENDING → PICKED_UP → IN_TRANSIT → OUT_FOR_DELIVERY → DELIVERED
+  Any stage → CANCELLED (except DELIVERED)
+}

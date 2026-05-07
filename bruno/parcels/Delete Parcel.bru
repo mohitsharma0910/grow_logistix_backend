@@ -1,0 +1,17 @@
+meta {
+  name: Delete Parcel
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/parcels/PARCEL_ID_HERE
+  body: none
+  auth: inherit
+}
+
+docs {
+  Replace PARCEL_ID_HERE with actual parcel id.
+  Soft delete — parcel is marked as CANCELLED and isDeleted=true.
+  Cannot delete a DELIVERED parcel.
+}

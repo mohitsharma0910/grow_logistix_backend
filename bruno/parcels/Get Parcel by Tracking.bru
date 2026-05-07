@@ -1,0 +1,15 @@
+meta {
+  name: Get Parcel by Tracking
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/parcels/GLX-1234567890-ABCDE
+  body: none
+  auth: inherit
+}
+
+docs {
+  Replace GLX-1234567890-ABCDE with the actual trackingNumber from Create Parcel response.
+}

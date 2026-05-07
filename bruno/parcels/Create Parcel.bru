@@ -1,0 +1,31 @@
+meta {
+  name: Create Parcel
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/parcels
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "receiverName": "Rahul Verma",
+    "receiverMobile": "9123456789",
+    "receiverAddress": "12 MG Road, Pune",
+    "pickupAddress": "Sector 5, Delhi",
+    "deliveryAddress": "12 MG Road, Pune",
+    "weight": 3.5,
+    "length": 30,
+    "width": 20,
+    "height": 15,
+    "description": "Electronics - Handle with care",
+    "promoCode": "FIRST10"
+  }
+}
